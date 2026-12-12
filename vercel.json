@@ -1,0 +1,8 @@
+
+{
+  "functions": {
+    "api/login.js": {
+      "maxDuration": 10
+    }
+  }
+}
