@@ -1,152 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ITCG Login</title>
-
+<title>ITCG</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
- font-family:Arial,sans-serif;
- color:white;
- background:linear-gradient(135deg,#171329,#49316d,#a23c83);
-}
-
-.card{
- width:100%;
- max-width:400px;
- padding:40px 28px;
- border:1px solid #ffffff35;
- border-radius:28px;
- background:#ffffff17;
- backdrop-filter:blur(25px);
- -webkit-backdrop-filter:blur(25px);
- box-shadow:0 20px 60px #0004;
-}
-
-.logo{
- width:65px;height:65px;
- margin:0 auto 20px;
- display:grid;place-items:center;
- border-radius:20px;
- font-size:32px;
- background:linear-gradient(135deg,#a855f7,#ec4899);
-}
-
-h1{text-align:center;font-size:28px}
-.sub{text-align:center;color:#ddd;margin:12px 0 35px}
-
-label{display:block;margin:18px 0 9px;font-size:14px}
-
-input{
- width:100%;
- padding:17px;
- border:1px solid #ffffff35;
- border-radius:14px;
- outline:none;
- background:#ffffff13;
- color:white;
- font-size:15px;
-}
-
-input::placeholder{color:#ddd}
-
-button{
- width:100%;
- padding:17px;
- margin-top:28px;
- border:0;
- border-radius:14px;
- color:white;
- font-size:17px;
- font-weight:bold;
- background:linear-gradient(100deg,#a855f7,#ec4899);
- cursor:pointer;
-}
-
-button:active{transform:scale(.98)}
-
-.error{
- display:none;
- margin-top:18px;
- padding:14px;
- border-radius:12px;
- background:#ef444433;
- border:1px solid #ff7777;
- color:#ffcaca;
- text-align:center;
-}
-
-.footer{
- margin-top:30px;
- text-align:center;
- color:#ddd;
- font-size:12px;
-}
+  body{
+    min-height:100vh;
+    margin:0;
+    display:grid;
+    place-items:center;
+    font-family:Arial,sans-serif;
+    color:white;
+    background:linear-gradient(135deg,#171329,#49316d,#a23c83);
+  }
 </style>
 </head>
-
 <body>
+  <p>Loading...</p>
 
-<div class="card">
-  <div class="logo">N</div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-  <h1>Welcome Back</h1>
-  <p class="sub">Please sign in to continue</p>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
-  <form id="loginForm">
-    <label>Email Address</label>
-    <input id="email" type="email"
-      placeholder="Enter your email" required>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
 
-    <label>Password</label>
-    <input id="password" type="password"
-      placeholder="Enter your password" required>
-
-    <div class="error" id="error">
-      Incorrect email or password. Try again!
-    </div>
-
-    <button type="submit">Sign In →</button>
-  </form>
-
-  <div class="footer" Private Access Only</div>
-</div>
-
-<script>
-const USER = "itcg@gmail.com";
-const PASS = "nwezhyan";
-
-document.getElementById("loginForm")
-.addEventListener("submit", function(e){
-
-  e.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const error = document.getElementById("error");
-
-  if(email === USER && password === PASS){
-
-    sessionStorage.setItem("loggedIn","true");
-    window.location.href = "home.html";
-
-  }else{
-
-    error.style.display = "block";
-    document.getElementById("password").value = "";
-
-  }
-});
-</script>
-
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.location.replace("home.html");
+      } else {
+        window.location.replace("login.html");
+      }
+    });
+  </script>
 </body>
 </html>
