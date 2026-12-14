@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,6 +94,12 @@ header {
     color: var(--blue);
 }
 
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
 .status {
     display: flex;
     align-items: center;
@@ -110,6 +115,31 @@ header {
     background: #35d69a;
     border-radius: 50%;
     box-shadow: 0 0 12px #35d69a;
+}
+
+.logout-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 92, 124, 0.35);
+    background: rgba(255, 92, 124, 0.12);
+    color: #ff8ca3;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 92, 124, 0.24);
+    border-color: rgba(255, 92, 124, 0.65);
+    color: #ffffff;
+}
+
+.logout-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 /* MAIN */
@@ -351,6 +381,15 @@ footer span {
         height: 70px;
     }
 
+    .header-right {
+        gap: 10px;
+    }
+
+    .logout-btn {
+        padding: 7px 11px;
+        font-size: 10px;
+    }
+
     .container {
         width: 88%;
     }
@@ -392,172 +431,88 @@ footer span {
 
 <body>
 
-<div class="glow one"></div>
-<div class="glow two"></div>
+<div id="protectedPage" style="display:none;">
 
-<header>
-    <div class="brand">
-        <div class="brand-icon">N</div>
-        <div>MY<span>Projects</span></div>
-    </div>
+    <div class="glow one"></div>
+    <div class="glow two"></div>
 
-    <div class="status">
-        <span class="status-dot"></span>
-        Nwezhyan
-    </div>
-</header>
-
-<main class="container">
-
-    <section class="hero">
-        <div class="hero-label">PERSONAL LINK CENTER</div>
-
-        <h1>My Digital<br><span>Workspace.</span></h1>
-
-        <p class="description">
-            Everything Operation need, organized in one place.
-            Select a destination to get started.
-        </p>
-
-        <div class="stats">
-            <div class="stat">
-                <strong id="total">20</strong>
-                <small>TOTAL LINKS</small>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="stat">
-                <strong>01</strong>
-                <small>DASHBOARD</small>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <div class="section-heading">
-            <div>
-                <h2>Quick Access</h2>
-                <p>Choose your destination</p>
-            </div>
-
-            <div class="grid-number">01 — 20</div>
+    <header>
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>MY<span>Projects</span></div>
         </div>
 
-        <div class="grid" id="buttonsGrid"></div>
-    </section>
+        <div class="header-right">
+            <div class="status">
+                <span class="status-dot"></span>
+                Nwezhyan
+            </div>
+            <button id="logoutBtn" class="logout-btn" type="button">Log Out</button>
+        </div>
+    </header>
 
-    <footer>
-        <p>MYPROJECTS <span>© 2026</span> — PERSONAL LINK DASHBOARD</p>
-        <p>DESIGNED FOR PRODUCTIVITY</p>
-    </footer>
+    <main class="container">
 
-</main>
+        <section class="hero">
+            <div class="hero-label">PERSONAL LINK CENTER</div>
 
-<script>
+            <h1>My Digital<br><span>Workspace.</span></h1>
 
-// ========================================
-// EDIT YOUR 20 BUTTONS AND THEIR URLS HERE
-// ========================================
+            <p class="description">
+                Everything Operation need, organized in one place.
+                Select a destination to get started.
+            </p>
 
-const buttons = [
-    {name:"hd bg image changer color",url:"https://colork.vercel.app/",icon:"⌘",color:"#448aff"},
-    {name:"CG scan ",url:"https://cg-dic.vercel.app/",icon:"⌘",color:"#ff5252"},
-    {name:"Button Three",url:"https://www.facebook.com/",icon:"⌘",color:"#3985ff"},
-    {name:"Button Four",url:"https://www.instagram.com/",icon:"◎",color:"#d66bff"},
-    {name:"Button Five",url:"https://www.github.com/",icon:"⌘",color:"#b5c3db"},
+            <div class="stats">
+                <div class="stat">
+                    <strong id="total">20</strong>
+                    <small>TOTAL LINKS</small>
+                </div>
 
-    {name:"Button Six",url:"https://www.google.com/",icon:"✦",color:"#35d6b0"},
-    {name:"Button Seven",url:"https://www.google.com/",icon:"◈",color:"#ffb84d"},
-    {name:"Button Eight",url:"https://www.google.com/",icon:"▣",color:"#a579ff"},
-    {name:"Button Nine",url:"https://www.google.com/",icon:"◉",color:"#38c8ff"},
-    {name:"Button Ten",url:"https://www.google.com/",icon:"◆",color:"#ff729d"},
+                <div class="divider"></div>
 
-    {name:"Button Eleven",url:"https://www.google.com/",icon:"✧",color:"#448aff"},
-    {name:"Button Twelve",url:"https://www.google.com/",icon:"◫",color:"#ffb84d"},
-    {name:"Button Thirteen",url:"https://www.google.com/",icon:"⬡",color:"#35d6b0"},
-    {name:"Button Fourteen",url:"https://www.google.com/",icon:"◎",color:"#d66bff"},
-    {name:"Button Fifteen",url:"https://www.google.com/",icon:"◌",color:"#ff729d"},
+                <div class="stat">
+                    <strong>01</strong>
+                    <small>DASHBOARD</small>
+                </div>
+            </div>
+        </section>
 
-    {name:"Button Sixteen",url:"https://www.google.com/",icon:"✦",color:"#38c8ff"},
-    {name:"map hd bg",url:"https://hd-bg1.vercel.app/",icon:"◈",color:"#a579ff"},
-    {name:"map hd bd",url:"https://hd-vw.vercel.app/",icon:"▤",color:"#35d6b0"},
-    {name:"map hd bd",url:"https://bg-vw1.vercel.app/",icon:"◉",color:"#ffb84d"},
-    {name:"map hd bd",url:"https://bg-vw2020.vercel.app/",icon:"⌘",color:"#ff729d"}
-];
+        <section>
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Access</h2>
+                    <p>Choose your destination</p>
+                </div>
 
-// ========================================
-// AUTOMATICALLY CREATE ALL 20 BUTTONS
-// ========================================
+                <div class="grid-number">01 — 20</div>
+            </div>
 
-const grid = document.getElementById("buttonsGrid");
+            <div class="grid" id="buttonsGrid"></div>
+        </section>
 
-document.getElementById("total").textContent = buttons.length;
+        <footer>
+            <p>MYPROJECTS <span>© 2026</span> — PERSONAL LINK DASHBOARD</p>
+            <p>DESIGNED FOR PRODUCTIVITY</p>
+        </footer>
 
-if (buttons.length !== 20) {
-    grid.textContent = "Please configure exactly 20 buttons.";
-    console.error("Exactly 20 buttons are required.");
-} else {
+    </main>
 
-    buttons.forEach((button,index) => {
+</div>
 
-        const card = document.createElement("a");
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
-        card.className = "card";
-        card.style.setProperty("--accent",button.color);
-        card.style.animationDelay = (index * 0.04) + "s";
+const firebaseConfig = {
+    apiKey: "AIzaSyCE4jkAqqoJG78zs4Y0a8hQkLqfoYtdnbo",
+    authDomain: "loginit-cg.firebaseapp.com",
+    projectId: "loginit-cg",
+    storageBucket: "loginit-cg.firebasestorage.app",
+    messagingSenderId: "504310814268",
+    appId: "1:504310814268:web:f8710576906b63b2a99539",
+    measurementId: "G-X20GV5NV56"
+};
 
-        try {
-            const destination = new URL(button.url);
-
-            if (!["https:","http:"].includes(destination.protocol)) {
-                throw new Error("Invalid URL");
-            }
-
-            card.href = destination.href;
-            card.target = "_blank";
-            card.rel = "noopener noreferrer";
-
-        } catch(error) {
-            card.removeAttribute("href");
-            card.style.cursor = "not-allowed";
-            card.title = "Invalid URL - please edit this button.";
-        }
-
-        const top = document.createElement("div");
-        top.className = "card-top";
-
-        const icon = document.createElement("span");
-        icon.className = "icon";
-        icon.textContent = button.icon;
-
-        const number = document.createElement("span");
-        number.className = "number";
-        number.textContent = String(index+1).padStart(2,"0");
-
-        top.append(icon,number);
-
-        const bottom = document.createElement("div");
-        bottom.className = "card-bottom";
-
-        const name = document.createElement("span");
-        name.className = "name";
-        name.textContent = button.name;
-
-        const arrow = document.createElement("span");
-        arrow.className = "arrow";
-        arrow.textContent = "↗";
-
-        bottom.append(name,arrow);
-
-        card.append(top,bottom);
-        grid.appendChild(card);
-
-    });
-
-}
-
-</script>
-
-</body>
-</html>
+const app = initializeApp(firebaseConfig);
