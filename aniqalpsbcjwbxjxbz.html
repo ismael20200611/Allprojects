@@ -516,3 +516,126 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+getAnalytics(app);
+const auth = getAuth(app);
+
+const protectedPage = document.getElementById("protectedPage");
+const logoutBtn = document.getElementById("logoutBtn");
+const grid = document.getElementById("buttonsGrid");
+
+// ========================================
+// EDIT YOUR 20 BUTTONS AND THEIR URLS HERE
+// ========================================
+
+const buttons = [
+    {name:"hd bg image changer color",url:"https://colork.vercel.app/",icon:"⌘",color:"#448aff"},
+    {name:"CG scan ",url:"https://cg-dic.vercel.app/",icon:"⌘",color:"#ff5252"},
+    {name:"Button Three",url:"https://www.facebook.com/",icon:"⌘",color:"#3985ff"},
+    {name:"Button Four",url:"https://www.instagram.com/",icon:"◎",color:"#d66bff"},
+    {name:"Button Five",url:"https://www.github.com/",icon:"⌘",color:"#b5c3db"},
+
+    {name:"Button Six",url:"https://www.google.com/",icon:"✦",color:"#35d6b0"},
+    {name:"Button Seven",url:"https://www.google.com/",icon:"◈",color:"#ffb84d"},
+    {name:"Button Eight",url:"https://www.google.com/",icon:"▣",color:"#a579ff"},
+    {name:"Button Nine",url:"https://www.google.com/",icon:"◉",color:"#38c8ff"},
+    {name:"Button Ten",url:"https://www.google.com/",icon:"◆",color:"#ff729d"},
+
+    {name:"Button Eleven",url:"https://www.google.com/",icon:"✧",color:"#448aff"},
+    {name:"Button Twelve",url:"https://www.google.com/",icon:"◫",color:"#ffb84d"},
+    {name:"Button Thirteen",url:"https://www.google.com/",icon:"⬡",color:"#35d6b0"},
+    {name:"Button Fourteen",url:"https://www.google.com/",icon:"◎",color:"#d66bff"},
+    {name:"Button Fifteen",url:"https://www.google.com/",icon:"◌",color:"#ff729d"},
+
+    {name:"Button Sixteen",url:"https://www.google.com/",icon:"✦",color:"#38c8ff"},
+    {name:"map hd bg",url:"https://hd-bg1.vercel.app/",icon:"◈",color:"#a579ff"},
+    {name:"map hd bd",url:"https://hd-vw.vercel.app/",icon:"▤",color:"#35d6b0"},
+    {name:"map hd bd",url:"https://bg-vw1.vercel.app/",icon:"◉",color:"#ffb84d"},
+    {name:"map hd bd",url:"https://bg-vw2020.vercel.app/",icon:"⌘",color:"#ff729d"}
+];
+
+// ========================================
+// AUTOMATICALLY CREATE ALL 20 BUTTONS
+// ========================================
+
+document.getElementById("total").textContent = buttons.length;
+
+if (buttons.length !== 20) {
+    grid.textContent = "Please configure exactly 20 buttons.";
+    console.error("Exactly 20 buttons are required.");
+} else {
+    buttons.forEach((button,index) => {
+        const card = document.createElement("a");
+
+        card.className = "card";
+        card.style.setProperty("--accent",button.color);
+        card.style.animationDelay = (index * 0.04) + "s";
+
+        try {
+            const destination = new URL(button.url);
+
+            if (!["https:","http:"].includes(destination.protocol)) {
+                throw new Error("Invalid URL");
+            }
+
+            card.href = destination.href;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+        } catch(error) {
+            card.removeAttribute("href");
+            card.style.cursor = "not-allowed";
+            card.title = "Invalid URL - please edit this button.";
+        }
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = button.icon;
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = String(index+1).padStart(2,"0");
+
+        top.append(icon,number);
+
+        const bottom = document.createElement("div");
+        bottom.className = "card-bottom";
+
+        const name = document.createElement("span");
+        name.className = "name";
+        name.textContent = button.name;
+
+        const arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.textContent = "↗";
+
+        bottom.append(name,arrow);
+
+        card.append(top,bottom);
+        grid.appendChild(card);
+    });
+}
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.replace("login.html");
+    } else {
+        protectedPage.style.display = "block";
+    }
+});
+
+logoutBtn.addEventListener("click", async () => {
+    logoutBtn.disabled = true;
+    try {
+        await signOut(auth);
+        window.location.replace("login.html");
+    } catch (err) {
+        logoutBtn.disabled = false;
+        console.error("Logout failed:", err);
+    }
+});
+</script>
+
+</body>
+</html>
