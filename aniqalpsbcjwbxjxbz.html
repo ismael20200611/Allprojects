@@ -530,7 +530,7 @@ const grid = document.getElementById("buttonsGrid");
 const buttons = [
     {name:"hd bg image changer color",url:"https://colork.vercel.app/",icon:"⌘",color:"#448aff"},
     {name:"CG scan ",url:"https://cg-dic.vercel.app/",icon:"⌘",color:"#ff5252"},
-    {name:"Button Three",url:"https://www.facebook.com/",icon:"⌘",color:"#3985ff"},
+    {name:"Name city",url:"https://wintv-mu.vercel.app/",icon:"⌘",color:"#3985ff"},
     {name:"Button Four",url:"https://www.instagram.com/",icon:"◎",color:"#d66bff"},
     {name:"Button Five",url:"https://www.github.com/",icon:"⌘",color:"#b5c3db"},
 
@@ -578,8 +578,7 @@ if (buttons.length !== 20) {
             }
 
             card.href = destination.href;
-            card.target = "_blank";
-            card.rel = "noopener noreferrer";
+            card.target = "_self";
         } catch(error) {
             card.removeAttribute("href");
             card.style.cursor = "not-allowed";
